@@ -1,66 +1,21 @@
-      
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-CL">
 <head>
-    <!-- Coloca los mismos encabezados que en el index.html -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Malfaland</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Documentos | Malfaland</title>
+  <link rel="icon" href="img/malfalandlogo.png" type="image/png">
+  <link rel="stylesheet" href="malfaland.css">
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="index.html"><span class="malfaland-text">Malfaland</span></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="services.html">Servicio Técnico</a></li>
-                    <li class="nav-item active"><a class="nav-link" href="pagemaker.html">Documentos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="about.html">Sobre mi</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <video autoplay loop muted playsinline id="video-background">
-        <source src="img/background.mp4" type="video/mp4">
-    </video>
-    <!-- PDF Section -->
-    <div class="container mt-5">
-        <section id="pdfs" class="py-5">
-            <h2 class="text-center mb-4">Mis Documentos</h2>
-            <p class="text-center mb-4">Aquí puedes encontrar mis documentos PDF que actualizo regularmente:</p>
-            <div class="row">
-                <div class="col-md-6 mb-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h3 class="card-title">Curriculum Vitae en Español</h3>
-                            <iframe src="MAlfaCV.pdf" width="100%" height="500px" frameborder="0"></iframe>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h3 class="card-title">English Resume</h3>
-                            <iframe src="MAlfaResume.pdf" width="100%" height="500px" frameborder="0"></iframe>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-    <!-- Agrega el script de Bootstrap al final del body -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Footer -->
-    <div class="footer">
-        © 2023 Manuel D. Alfaro Arévalo
-    </div>
+  <header class="site-header">
+    <div class="wrap nav"><a class="brand" href="./"><img width="32" height="32" src="img/malfalandlogo.png" alt="">Malfaland<span>.</span></a></div>
+  </header>
+  <main class="wrap section page-intro">
+    <h1>Documentos</h1>
+    <p class="intro">Para conocer mi experiencia o solicitar mi currículum, visita mi perfil o escríbeme a través del formulario.</p>
+    <div class="actions"><a class="button" href="about.html">Ver perfil profesional</a><a class="button secondary" href="services.html#cotizar">Contactar</a></div>
+  </main>
 </body>
 </html>
-
-    

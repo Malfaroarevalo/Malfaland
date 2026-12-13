@@ -1,233 +1,72 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Servicios - Malfaland</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Descubre los servicios de tecnología que ofrece Malfaland: formateo de equipos, limpieza de virus, optimización de rendimiento y más.">
-    <meta name="keywords" content="servicios tecnológicos, reparación de computadoras, formateo, limpieza de virus, optimización, soporte técnico">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Servicios - Malfaland">
-    <meta property="og:description" content="Servicios profesionales de tecnología y soporte técnico">
-    <meta property="og:image" content="https://malfaroarevalo.github.io/Malfaland/img/tech-support.jpg">
-    <meta property="og:url" content="https://malfaroarevalo.github.io/Malfaland/services.html">
-    <meta property="og:type" content="website">
-    
-    <!-- Theme Color for Browser -->
-    <meta name="theme-color" content="#001a1a">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111e27">
+  <title>Servicios y cotización | Malfaland</title>
+  <meta name="description" content="Cotiza diagnóstico, formateo con respaldo, configuración de redes o diseño de páginas web en Curicó y Talca.">
+  <link rel="canonical" href="https://malfaroarevalo.github.io/Malfaland/services.html">
+  <link rel="icon" href="img/malfalandlogo.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Malfaland">
+  <meta property="og:title" content="Servicios y cotización | Malfaland">
+  <meta property="og:description" content="Cotiza diagnóstico, formateo con respaldo, configuración de redes o diseño de páginas web en Curicó y Talca.">
+  <meta property="og:url" content="https://malfaroarevalo.github.io/Malfaland/services.html">
+  <meta property="og:image" content="https://malfaroarevalo.github.io/Malfaland/img/tech-support.jpg">
+  <link rel="stylesheet" href="malfaland.css">
+  <script type="module" src="cotizar.js"></script>
 </head>
 <body>
-    <!-- Dark Mode Toggle -->
-    <button id="darkModeToggle" class="btn position-fixed top-0 end-0 m-3" aria-label="Cambiar modo oscuro">
-        🌓
-    </button>
-
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <img src="img/malfalandlogo.png" alt="Malfaland Logo" width="30" height="30" class="d-inline-block align-text-top" loading="lazy">
-                <span class="malfaland-text">Malfaland</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="#">Servicios</a></li>
-                    <li class="nav-item"><a class="nav-link" href="about.html">Sobre mí</a></li>
-                </ul>
-                <!-- Search Form -->
-                <form class="d-flex ms-3" role="search" id="searchForm">
-                    <input class="form-control me-2" type="search" placeholder="Buscar servicios..." aria-label="Buscar">
-                    <button class="btn btn-outline-success" type="submit">Buscar</button>
-                </form>
-            </div>
-        </div>
-    </nav>
-
-    <section id="services" class="py-5">
-        <div class="container">
-            <h1 class="text-center malfaland-text mb-5">Nuestros Servicios</h1>
-
-            <div class="row g-4">
-                <!-- Existing Services -->
-                <div class="col-md-4">
-                    <div class="card">
-                        <img data-src="img/Formateado de Equipos.png" class="card-img-top" alt="Formateado de Equipos" loading="lazy">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Formateado de Equipos</h5>
-                            <p class="card-text">Backup previo y reinstalación de sistemas operativos.</p>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#contratacionModal">
-                                Contratar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card">
-                        <img data-src="img/Limpieza de Virus.png" class="card-img-top" alt="Limpieza de Virus" loading="lazy">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Limpieza de Virus</h5>
-                            <p class="card-text">Eliminación de malware y optimización de seguridad.</p>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#contratacionModal">
-                                Contratar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card">
-                        <img data-src="img/Optimización de Rendimiento.jpg" class="card-img-top" alt="Optimización de Rendimiento" loading="lazy">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Optim. de Rendimiento</h5>
-                            <p class="card-text">Acelera y mejora la eficiencia de tus equipos.</p>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#contratacionModal">
-                                Contratar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- New Services -->
-                <div class="col-md-4">
-                    <div class="card">
-                        <img data-src="img/Configuración de Redes.jfif" class="card-img-top" alt="Configuración de Redes" loading="lazy">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Configuración de Redes</h5>
-                            <p class="card-text">Instalación y optimización de redes WiFi y cableadas.</p>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#contratacionModal">
-                                Contratar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card">
-                        <img data-src="img/Instalación de Software Especializado.jfif" class="card-img-top" alt="Software Especializado" loading="lazy">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Software Especializado</h5>
-                            <p class="card-text">Instalación y configuración de programas específicos.</p>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#contratacionModal">
-                                Contratar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card">
-                        <img data-src="img/Asesoría en Seguridad Informática.webp" class="card-img-top" alt="Asesoría en Seguridad" loading="lazy">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Asesoría en Seguridad</h5>
-                            <p class="card-text">Consultoría y mejoras en seguridad informática.</p>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#contratacionModal">
-                                Contratar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card">
-                        <img data-src="img/Configuración de Periféricos.jpg" class="card-img-top" alt="Configuración de Periféricos" loading="lazy">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Config. de Periféricos</h5>
-                            <p class="card-text">Instalación y configuración de dispositivos externos.</p>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#contratacionModal">
-                                Contratar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card">
-                        <img data-src="img/Actualizaciones de Software y Controladores.jfif" class="card-img-top" alt="Actualizaciones" loading="lazy">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Actualizaciones</h5>
-                            <p class="card-text">Mantenimiento de software y controladores al día.</p>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#contratacionModal">
-                                Contratar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card">
-                        <img data-src="img/Servicio de Copias de Seguridad Automáticas.jfif" class="card-img-top" alt="Copias de Seguridad" loading="lazy">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Copias de Seguridad</h5>
-                            <p class="card-text">Configuración de backups automáticos.</p>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#contratacionModal">
-                                Contratar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./"><img width="32" height="32" src="img/malfalandlogo.png" alt="">Malfaland<span>.</span></a>
+      <nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="services.html" aria-current="page">Servicios</a><a href="about.html">Sobre mí</a></nav>
+      <a class="button small" href="services.html#cotizar">Cotizar</a>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="wrap section page-intro">
+      <p class="eyebrow">Servicios en el Maule</p><h1>¿Qué necesitas resolver?</h1>
+      <p class="intro">Reviso el caso antes de definir el precio. La modalidad de atención, el plazo y los costos se acuerdan en la cotización.</p>
     </section>
-
-    <!-- Modal with form validation -->
-    <div class="modal fade" id="contratacionModal" tabindex="-1" aria-labelledby="contratacionModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="contratacionModalLabel">Contratar Servicios</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body">
-                    <form action="https://formspree.io/f/xkndwnbw" method="POST" class="needs-validation" novalidate>
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Nombre</label>
-                            <input type="text" class="form-control" id="name" name="name" required>
-                            <div class="invalid-feedback">Por favor ingrese su nombre</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Correo Electrónico</label>
-                            <input type="email" class="form-control" id="email" name="email" required>
-                            <div class="invalid-feedback">Por favor ingrese un correo válido</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="phone" class="form-label">Teléfono</label>
-                            <input type="tel" class="form-control" id="phone" name="phone" required pattern="[0-9]{9}">
-                            <div class="invalid-feedback">Por favor ingrese un teléfono válido</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Mensaje</label>
-                            <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
-                            <div class="invalid-feedback">Por favor ingrese un mensaje</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="spinner"></div>
-                            <button type="submit" class="btn btn-primary">Enviar</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+    <div class="wrap cards three catalog">
+      <section class="card" id="computadores"><h2>Computadores</h2><p>Para equipos lentos, con errores o que necesitan una reinstalación.</p><ul class="checks"><li>Diagnóstico y optimización de rendimiento</li><li>Limpieza de malware y revisión de seguridad</li><li>Formateo y reinstalación del sistema</li><li>Actualización de software y controladores</li></ul><a href="#cotizar" data-service="Soporte para computadores">Consultar por mi equipo</a></section>
+      <section class="card" id="oficina"><h2>Archivos y oficina</h2><p>Para respaldar documentos o dejar operativos los equipos de uso diario.</p><ul class="checks"><li>Copias de seguridad y configuración de respaldos automáticos</li><li>Configuración de Wi-Fi y redes cableadas</li><li>Instalación de software y periféricos</li><li>Asesoría básica de seguridad</li></ul><a href="#cotizar" data-service="Respaldo y configuración">Consultar por respaldo o configuración</a></section>
+      <section class="card" id="web"><h2>Diseño web</h2><p>Para negocios que necesitan explicar qué ofrecen y facilitar el contacto.</p><ul class="checks"><li>Página informativa o catálogo simple</li><li>Diseño adaptable a celulares</li><li>Canal de contacto y datos de atención</li><li>Alcance acordado según contenido y funciones</li></ul><a href="#cotizar" data-service="Diseño web">Consultar por mi sitio web</a></section>
     </div>
 
-    <!-- Back to Top Button -->
-    <a href="#" class="back-to-top" aria-label="Volver arriba">↑</a>
+    <section class="wrap section faq" aria-labelledby="preguntas">
+      <h2 id="preguntas">Preguntas frecuentes</h2>
+      <div>
+        <details><summary>¿Qué pasa con mis archivos antes de un formateo?</summary><p>Primero revisamos si es posible acceder a los archivos y acordamos qué respaldar antes de reinstalar el sistema.</p></details>
+        <details><summary>¿Cuánto cuesta y cuánto demora?</summary><p>Depende del estado del equipo o del alcance del sitio. El precio y el plazo estimado se acuerdan antes de empezar.</p></details>
+        <details><summary>¿Qué debería contar en la consulta?</summary><p>Para soporte, indica el tipo de equipo y qué falla. Para diseño web, cuéntame qué hace tu negocio y qué deberían poder hacer tus clientes en la página.</p></details>
+      </div>
+    </section>
 
-    <footer class="footer text-center py-3">
-        <div class="container">
-            <p>&copy; 2023 Malfaland. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
+    <section class="band" id="cotizar">
+      <div class="wrap section form-layout">
+        <div><p class="eyebrow">Contacto</p><h2>Solicita una cotización</h2><p class="intro">Cuéntame qué necesitas. Usaré tu correo para responderte y aclarar los detalles.</p><p>El formulario se envía mediante Formspree. Evita incluir contraseñas o información confidencial.</p></div>
+        <form action="https://formspree.io/f/xkndwnbw" method="post">
+          <label for="name">Nombre</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
+          <label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <label for="service">¿Qué necesitas?</label>
+          <select id="service" name="service" required><option value="">Selecciona un servicio</option><option>Soporte para computadores</option><option>Respaldo y configuración</option><option>Diseño web</option><option>Otra consulta</option></select>
+          <label for="commune">Comuna <span>(opcional)</span></label><input id="commune" name="commune" autocomplete="address-level2" placeholder="Ej. Curicó" maxlength="100">
+          <label for="message">Cuéntame sobre tu caso</label><textarea id="message" name="message" rows="4" maxlength="2000" required></textarea>
+          <button class="button" type="submit">Enviar consulta</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="./">Malfaland<span>.</span></a><p>Manuel Alfaro · Región del Maule, Chile</p></div>
+      <nav aria-label="Enlaces del pie de página"><a href="services.html">Servicios</a><a href="about.html">Sobre mí</a><a href="https://github.com/Malfaroarevalo/Malfaland">GitHub</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
