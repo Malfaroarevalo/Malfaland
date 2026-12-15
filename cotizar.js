@@ -20,24 +20,3 @@ if (slider) {
 document.querySelectorAll('[data-service]').forEach(link => {
   link.onclick = () => { document.querySelector('#service').value = link.dataset.service; };
 });
-const form = document.querySelector('form');
-form?.addEventListener('submit', async event => {
-  event.preventDefault();
-  const button = form.querySelector('button');
-  const status = form.querySelector('output');
-  button.disabled = true;
-  status.textContent = 'Enviando…';
-  try {
-    const response = await fetch(form.action, {
-      method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(20000)
-    });
-    if (!response.ok || !(await response.json()).ok) throw Error();
-    form.reset();
-    status.textContent = 'Consulta enviada. Te responderé por correo.';
-  } catch {
-    status.textContent = 'No se pudo confirmar el envío. Revisa tu conexión e inténtalo nuevamente.';
-  } finally {
-    button.disabled = false;
-  }
-});
