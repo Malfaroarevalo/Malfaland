@@ -11,6 +11,11 @@ if (slider && photo && caption && avif) {
   const initial = { avif: avif.srcset, webp: photo.srcset };
   let current = 0;
   slider.hidden = false;
+  const announce = () => {
+    caption.setAttribute('aria-label', 'Foto ' + (current + 1) + ' de ' + photos.length + '. ' + photo.alt);
+  };
+  caption.setAttribute('role', 'status');
+  announce();
   slider.querySelectorAll('button').forEach((button, index) => {
     button.addEventListener('click', () => {
       current = (current + (index ? 1 : -1) + photos.length) % photos.length;
@@ -20,6 +25,7 @@ if (slider && photo && caption && avif) {
       photo.srcset = id === 2 ? initial.webp : file + '-400.webp 400w, ' + file + '.webp 720w';
       photo.src = 'taller' + id + '.webp';
       photo.alt = alt;
+      announce();
       caption.textContent = '0' + (current + 1) + ' / 03';
     });
   });

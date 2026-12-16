@@ -3,10 +3,38 @@ interface Props {
   page: 'index' | 'services' | 'about';
   title: string;
   description: string;
-  schema: object;
 }
-const { page, title, description, schema } = Astro.props;
+const { page, title, description } = Astro.props;
 const canonical = new URL(page === 'index' ? '/' : '/' + page + '.html', Astro.site).href;
+const base = new URL('/', Astro.site).href;
+const person = base + 'about.html#manuel';
+const organization = base + '#malfaland';
+const facebook = 'https://www.facebook.com/profile.php?id=61597311612529';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person', '@id': person, name: 'Manuel Alfaro',
+      alternateName: ['Malfaro', 'Malfaroarevalo'], jobTitle: 'Técnico en informática',
+      url: base + 'about.html', sameAs: ['https://github.com/Malfaroarevalo']
+    },
+    {
+      '@type': 'Organization', '@id': organization, name: 'Malfaland',
+      url: base, founder: { '@id': person }, areaServed: ['Curicó', 'Talca'],
+      image: base + 'taller2.webp', logo: base + 'malfaland.png', sameAs: [facebook]
+    },
+    {
+      '@type': 'WebSite', '@id': base + '#web', name: 'Malfaland',
+      url: base, inLanguage: 'es-CL', publisher: { '@id': organization }
+    },
+    {
+      '@type': page === 'about' ? 'ProfilePage' : 'WebPage',
+      url: canonical, name: title, description, inLanguage: 'es-CL',
+      isPartOf: { '@id': base + '#web' },
+      mainEntity: { '@id': page === 'about' ? person : organization }
+    }
+  ]
+};
 ---
 <!doctype html>
 <html lang="es-CL"><head>
@@ -18,7 +46,13 @@ const canonical = new URL(page === 'index' ? '/' : '/' + page + '.html', Astro.s
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
-<meta property="og:image" content="https://malfaland.cl/taller2.webp">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Técnico trabajando en un notebook abierto">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="828">
+<meta property="og:image" content={base + "malfaland-social.jpg"}>
+<meta property="og:image:type" content="image/jpeg">
 <link rel="canonical" href={canonical}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
@@ -27,18 +61,18 @@ const canonical = new URL(page === 'index' ? '/' : '/' + page + '.html', Astro.s
 <meta property="og:type" content="website">
 <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 <link rel="stylesheet" href="malfaland.css">
-<script src="./interacciones.ts"></script>
+
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="malfaland.png">
 </head>
 <body id={page === "services" ? "catalogo" : undefined}><a class="skip" href="#contenido">Saltar al contenido</a>
 <header><div class="wrap bar"><a class="brand" href="./"><img src="malfaland.svg" width="38" height="38" alt="">Malfaland</a>
-<nav>
+<nav aria-label="Principal">
   <a href="./" aria-current={page === 'index' ? 'page' : undefined}>Inicio</a>
   <a href="services.html" aria-current={page === 'services' ? 'page' : undefined}>Servicios</a>
   <a href="./#proceso">Cómo funciona</a>
   <a href="about.html" aria-current={page === 'about' ? 'page' : undefined}>Sobre mí</a>
 </nav>
-<a class="btn small" href="./#cotizar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 2-2M8 9h8m-8 4h5"/></svg> Contacto</a></div></header><main id="contenido">
+<a class="btn small" href={page === "about" ? "./#cotizar" : "#cotizar"}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 2-2M8 9h8m-8 4h5"/></svg> Contacto</a></div></header><main id="contenido" tabindex="-1">
 <slot />
-</main><footer><div class="wrap bar"><a class="brand" href="./"><img src="malfaland.svg" width="38" height="38" alt="">Malfaland</a><span>Manuel Alfaro · Región del Maule, Chile</span><a href="https://github.com/Malfaroarevalo/Malfaland">Malfaroarevalo en GitHub ↗</a></div></footer></body></html>
+</main><footer><div class="wrap bar"><a class="brand" href="./"><img src="malfaland.svg" width="38" height="38" alt="">Malfaland</a><span>Manuel Alfaro · Región del Maule, Chile</span><div class="social"><a href={facebook}>Facebook de Malfaland</a><a href="https://github.com/Malfaroarevalo/Malfaland">GitHub</a></div></div></footer></body></html>

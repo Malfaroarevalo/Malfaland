@@ -1,12 +1,14 @@
-<form id="consulta" action="https://formspree.io/f/xkndwnbw" method="post" accept-charset="UTF-8">
+<form id="consulta" aria-labelledby="titulo-consulta" action="https://formspree.io/f/xkndwnbw" method="post" accept-charset="UTF-8">
 <input type="hidden" name="subject" value="Malfaland | Solicitud de ayuda técnica">
 <label>Nombre<input required pattern=".*\S.*" name="name" autocomplete="name" maxlength="100"></label>
 <label>Correo electrónico<input type="email" required name="email" autocomplete="email" maxlength="254"></label>
 <label>Servicio<select id="service" name="service" required><option value="">Selecciona un servicio</option><option>Diagnóstico y reparación</option><option>Mantención y limpieza</option><option>Formateo y respaldo</option><option>Mejoras de rendimiento</option><option>Redes y periféricos</option><option>Diseño web</option><option>Otra consulta</option></select></label>
 <label>Comuna<input name="commune" pattern=".*\S.*" autocomplete="address-level2" maxlength="80" required></label>
 <label class="wide">Marca y modelo (opcional)<input name="modelo" maxlength="120" placeholder="Ej. Lenovo Legion 5"></label>
-<label class="wide">¿Qué necesitas?<textarea name="message" rows="4" maxlength="2000" required placeholder="Describe la falla y cuándo empezó"></textarea></label>
+<label class="wide">¿Qué necesitas?<textarea name="message" aria-describedby="aviso-consulta" rows="4" maxlength="2000" required placeholder="Describe la falla y cuándo empezó"></textarea></label>
 <input hidden name="_gotcha" autocomplete="off">
-<div class="wide">Al enviar, Formspree puede pedirte que confirmes que eres una persona. Completa ese paso para que reciba tu consulta por correo. No incluyas contraseñas.</div>
+<div id="aviso-consulta" class="wide">Al enviar, Formspree puede pedirte que confirmes que eres una persona. Completa ese paso para que reciba tu consulta por correo. No incluyas contraseñas.</div>
 <button type="submit" class="btn wide"><span aria-live="polite">Enviar consulta</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
 </form>
+
+<script src="./interacciones.ts"></script>
