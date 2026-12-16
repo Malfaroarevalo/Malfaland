@@ -22,12 +22,13 @@ for (const id of [2, 6, 11, 13]) {
     else await photo.webp({ quality: 79 }).toFile('public/' + file + '-' + width + '.webp');
   }
 }
+await sharp('../taller2.webp').resize(1200).jpeg({quality: 83}).toFile('public/malfaland-social.jpg');
 await sharp('../img/profile.jpg').webp({quality: 84}).toFile('public/img/profile.webp');
 await sharp('../img/profile.jpg').avif({quality: 60}).toFile('public/img/profile.avif');
 await sharp('../malfaland.png').resize(180).png().toFile('public/malfaland.png');
 await sharp('../malfaland.png').resize(48).png().toFile('public/favicon.png');
 writeFileSync('public/malfaland.css', readFileSync('../malfaland.css', 'utf8') +
-  '\narticle img{height:auto}.btn[aria-disabled="true"]{cursor:wait;opacity:.8}\n');
+  readFileSync('src/accesibilidad.css', 'utf8'));
 copyFileSync('_headers', 'public/_headers');
 
 export default defineConfig({
