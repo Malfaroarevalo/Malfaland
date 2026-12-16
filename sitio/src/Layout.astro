@@ -11,7 +11,9 @@ const canonical = new URL(page === 'index' ? '/' : '/' + page + '.html', Astro.s
 <!doctype html>
 <html lang="es-CL"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action https://formspree.io">
+<link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
@@ -26,7 +28,7 @@ const canonical = new URL(page === 'index' ? '/' : '/' + page + '.html', Astro.s
 <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 <link rel="stylesheet" href="malfaland.css">
 <script src="./interacciones.ts"></script>
-<link rel="icon" type="image/png" href="malfaland.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="malfaland.png">
 </head>
 <body id={page === "services" ? "catalogo" : undefined}><a class="skip" href="#contenido">Saltar al contenido</a>
