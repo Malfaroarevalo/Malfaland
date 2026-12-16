@@ -5,9 +5,9 @@ interface Props {
   description: string;
 }
 const { page, title, description } = Astro.props;
-const canonical = new URL(page === 'index' ? '/' : '/' + page + '.html', Astro.site).href;
+const canonical = new URL(page === 'index' ? '/' : '/' + page, Astro.site).href;
 const base = new URL('/', Astro.site).href;
-const person = base + 'about.html#manuel';
+const person = base + 'about#manuel';
 const organization = base + '#malfaland';
 const facebook = 'https://www.facebook.com/profile.php?id=61597311612529';
 const schema = {
@@ -16,7 +16,7 @@ const schema = {
     {
       '@type': 'Person', '@id': person, name: 'Manuel Alfaro',
       alternateName: ['Malfaro', 'Malfaroarevalo'], jobTitle: 'Técnico en informática',
-      url: base + 'about.html', sameAs: ['https://github.com/Malfaroarevalo']
+      url: base + 'about', sameAs: ['https://github.com/Malfaroarevalo']
     },
     {
       '@type': 'Organization', '@id': organization, name: 'Malfaland',
@@ -69,9 +69,9 @@ const schema = {
 <header><div class="wrap bar"><a class="brand" href="./"><img src="malfaland.svg" width="38" height="38" alt="">Malfaland</a>
 <nav aria-label="Principal">
   <a href="./" aria-current={page === 'index' ? 'page' : undefined}>Inicio</a>
-  <a href="services.html" aria-current={page === 'services' ? 'page' : undefined}>Servicios</a>
+  <a href="/services" aria-current={page === 'services' ? 'page' : undefined}>Servicios</a>
   <a href="./#proceso">Cómo funciona</a>
-  <a href="about.html" aria-current={page === 'about' ? 'page' : undefined}>Sobre mí</a>
+  <a href="/about" aria-current={page === 'about' ? 'page' : undefined}>Sobre mí</a>
 </nav>
 <a class="btn small" href={page === "about" ? "./#cotizar" : "#cotizar"}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 2-2M8 9h8m-8 4h5"/></svg> Contacto</a></div></header><main id="contenido" tabindex="-1">
 <slot />
