@@ -2,52 +2,9 @@
 import Layout from '../Layout.astro';
 import Servicios from '../Servicios.astro';
 import Contacto from '../Contacto.astro';
-const schema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://malfaland.cl/about.html#manuel",
-      "name": "Manuel Alfaro",
-      "alternateName": [
-        "Malfaro",
-        "Malfaroarevalo"
-      ],
-      "jobTitle": "Técnico en informática",
-      "url": "https://malfaland.cl/about.html",
-      "sameAs": [
-        "https://github.com/Malfaroarevalo"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://malfaland.cl/#malfaland",
-      "name": "Malfaland",
-      "url": "https://malfaland.cl/",
-      "founder": {
-        "@id": "https://malfaland.cl/about.html#manuel"
-      },
-      "areaServed": [
-        "Curicó",
-        "Talca"
-      ],
-      "image": "https://malfaland.cl/taller2.webp"
-    },
-    {
-      "@type": "WebPage",
-      "url": "https://malfaland.cl/",
-      "name": "Malfaland | Reparación de notebooks en Curicó y Talca · Malfaro",
-      "description": "Servicio técnico de Manuel Alfaro (Malfaro) en el Maule. Diagnóstico, limpieza, formateo y mejoras de notebooks y PC. Cotiza tu reparación.",
-      "inLanguage": "es-CL",
-      "mainEntity": {
-        "@id": "https://malfaland.cl/#malfaland"
-      }
-    }
-  ]
-};
 ---
-<Layout page="index" title="Malfaland | Reparación de notebooks en Curicó y Talca · Malfaro" description="Servicio técnico de Manuel Alfaro (Malfaro) en el Maule. Diagnóstico, limpieza, formateo y mejoras de notebooks y PC. Cotiza tu reparación." schema={schema}>
-<section class="hero">
+<Layout page="index" title="Reparación de notebooks en Curicó y Talca | Malfaland" description="Servicio técnico de Manuel Alfaro (Malfaro) en Curicó y Talca. Cotiza diagnóstico, limpieza y reparación de notebooks y PC con retiro y entrega coordinados.">
+<section class="hero" id="malfaland" aria-label="Servicio técnico">
 <picture>
   <source id="photo-avif" type="image/avif" sizes="(max-width: 720px) 100vw, 67vw" srcset="taller2-480.avif 480w, taller2-768.avif 768w, taller2-1024.avif 1024w, taller2-1450.avif 1450w">
   <img id="photo" width="1450" height="1000" sizes="(max-width: 720px) 100vw, 67vw" srcset="taller2-480.webp 480w, taller2-768.webp 768w, taller2-1024.webp 1024w, taller2.webp 1450w" fetchpriority="high" src="taller2.webp" alt="Técnico trabajando con un destornillador en un notebook abierto">
@@ -65,7 +22,7 @@ const schema = {
 <div class="grid"><div><h3>01 · Cuéntame la falla</h3>Indica el modelo y qué sucede. Te respondo por correo para coordinar la revisión y aclarar su costo.</div>
 <div><h3>02 · Evalúa la cotización</h3>Te explico el diagnóstico, el precio y el plazo. Tú decides si avanzamos con la reparación.</div>
 <div><h3>03 · Probamos tu equipo</h3>Comprobamos el funcionamiento y te muestro los cambios realizados.</div></div></div></section>
-<section class="wrap pad split" id="cotizar"><div><small>Contacto</small><h2>Solicita una cotización</h2><p>Soy Manuel Alfaro (Malfaro), creador de Malfaland y técnico en informática. Atiendo en Curicó y Talca previa coordinación.</p><a href="about.html">Más sobre mí <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<section class="wrap pad split" id="cotizar"><div><small>Contacto</small><h2 id="titulo-consulta">Solicita una cotización</h2><p>Soy Manuel Alfaro (Malfaro), creador de Malfaland y técnico en informática. En Curicó y Talca coordino visitas a domicilio, retiro y entrega de equipos.</p><a href="about.html">Más sobre mí <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
 <details><summary>¿Dónde encuentro el modelo?</summary>Busca la etiqueta en la base del notebook. Basta con la marca y el modelo, omite el número de serie.</details>
 <details><summary>¿Qué pasa con mis archivos?</summary>Antes de formatear, reviso si los archivos son accesibles y acordamos qué respaldar. Si ya tienes una copia, avísame.</details></div>
 <Contacto /></section>
