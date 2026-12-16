@@ -1,0 +1,69 @@
+---
+import Layout from '../Layout.astro';
+import Servicios from '../Servicios.astro';
+import Contacto from '../Contacto.astro';
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://malfaland.cl/about.html#manuel",
+      "name": "Manuel Alfaro",
+      "alternateName": [
+        "Malfaro",
+        "Malfaroarevalo"
+      ],
+      "jobTitle": "Técnico en informática",
+      "url": "https://malfaland.cl/about.html",
+      "sameAs": [
+        "https://github.com/Malfaroarevalo"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://malfaland.cl/#malfaland",
+      "name": "Malfaland",
+      "url": "https://malfaland.cl/",
+      "founder": {
+        "@id": "https://malfaland.cl/about.html#manuel"
+      },
+      "areaServed": [
+        "Curicó",
+        "Talca"
+      ],
+      "image": "https://malfaland.cl/taller2.webp"
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://malfaland.cl/",
+      "name": "Malfaland | Reparación de notebooks en Curicó y Talca · Malfaro",
+      "description": "Servicio técnico de Manuel Alfaro (Malfaro) en el Maule. Diagnóstico, limpieza, formateo y mejoras de notebooks y PC. Cotiza tu reparación.",
+      "inLanguage": "es-CL",
+      "mainEntity": {
+        "@id": "https://malfaland.cl/#malfaland"
+      }
+    }
+  ]
+};
+---
+<Layout page="index" title="Malfaland | Reparación de notebooks en Curicó y Talca · Malfaro" description="Servicio técnico de Manuel Alfaro (Malfaro) en el Maule. Diagnóstico, limpieza, formateo y mejoras de notebooks y PC. Cotiza tu reparación." schema={schema}>
+<section class="hero">
+<img id="photo" fetchpriority="high" src="taller2.webp" alt="Técnico trabajando con un destornillador en un notebook abierto">
+<div class="wrap intro">
+<div class="place"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Curicó y Talca · Región del Maule</div>
+<h1>Reparación<br><em>de notebooks</em></h1>
+<p>¿Tu equipo está lento, se calienta o no enciende? Reviso la falla y te explico cuánto cuesta repararlo antes de empezar.</p>
+<div class="actions"><a class="btn" href="#cotizar">Solicitar cotización <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a class="btn dark" href="#servicios">Ver servicios <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
+<div class="slider" hidden><span aria-live="polite">01 / 03</span><button aria-label="Foto anterior"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button aria-label="Foto siguiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+</div></section>
+<section class="wrap pad" id="servicios"><small>Servicios</small><h2>¿Qué necesita tu equipo?</h2>
+<Servicios /></section>
+<section id="proceso"><div class="wrap pad"><small>Cómo funciona</small><h2>De la consulta a la entrega</h2>
+<div class="grid"><div><h3>01 · Cuéntame la falla</h3>Indica el modelo y qué sucede. Te respondo por correo para coordinar la revisión y aclarar su costo.</div>
+<div><h3>02 · Evalúa la cotización</h3>Te explico el diagnóstico, el precio y el plazo. Tú decides si avanzamos con la reparación.</div>
+<div><h3>03 · Probamos tu equipo</h3>Comprobamos el funcionamiento y te muestro los cambios realizados.</div></div></div></section>
+<section class="wrap pad split" id="cotizar"><div><small>Contacto</small><h2>Solicita una cotización</h2><p>Soy Manuel Alfaro (Malfaro), creador de Malfaland y técnico en informática. Atiendo en Curicó y Talca previa coordinación.</p><a href="about.html">Más sobre mí <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<details><summary>¿Dónde encuentro el modelo?</summary>Busca la etiqueta en la base del notebook. Basta con la marca y el modelo, omite el número de serie.</details>
+<details><summary>¿Qué pasa con mis archivos?</summary>Antes de formatear, reviso si los archivos son accesibles y acordamos qué respaldar. Si ya tienes una copia, avísame.</details></div>
+<Contacto /></section>
+</Layout>

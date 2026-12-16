@@ -1,0 +1,58 @@
+---
+import Layout from '../Layout.astro';
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://malfaland.cl/about.html#manuel",
+      "name": "Manuel Alfaro",
+      "alternateName": [
+        "Malfaro",
+        "Malfaroarevalo"
+      ],
+      "jobTitle": "Técnico en informática",
+      "url": "https://malfaland.cl/about.html",
+      "sameAs": [
+        "https://github.com/Malfaroarevalo"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://malfaland.cl/#malfaland",
+      "name": "Malfaland",
+      "url": "https://malfaland.cl/",
+      "founder": {
+        "@id": "https://malfaland.cl/about.html#manuel"
+      },
+      "areaServed": [
+        "Curicó",
+        "Talca"
+      ],
+      "image": "https://malfaland.cl/taller2.webp"
+    },
+    {
+      "@type": "ProfilePage",
+      "url": "https://malfaland.cl/about.html",
+      "name": "Manuel Alfaro (Malfaro) | Malfaland y Malfaroarevalo en GitHub",
+      "description": "Conoce a Manuel Alfaro, creador de Malfaland. Revisa sus servicios de informática en el Maule y sus proyectos en GitHub como Malfaroarevalo.",
+      "inLanguage": "es-CL",
+      "mainEntity": {
+        "@id": "https://malfaland.cl/about.html#manuel"
+      }
+    }
+  ]
+};
+---
+<Layout page="about" title="Manuel Alfaro (Malfaro) | Malfaland y Malfaroarevalo en GitHub" description="Conoce a Manuel Alfaro, creador de Malfaland. Revisa sus servicios de informática en el Maule y sus proyectos en GitHub como Malfaroarevalo." schema={schema}>
+<section class="wrap pad split bio profile">
+      <div class="hero-copy"><p class="eyebrow">Quién está detrás de Malfaland</p><h1>Manuel Alfaro</h1><p class="intro">Me conocen como Malfaro y en GitHub publico mis proyectos como <a href="https://github.com/Malfaroarevalo">Malfaroarevalo</a>. Soy técnico en informática. En Malfaland combino soporte para computadores, desarrollo web y mi experiencia en administración y logística.</p><p>He trabajado con documentación y registros operativos. Esa experiencia me ayuda a convertir necesidades del día a día en tareas que se pueden resolver con una web o una herramienta de software.</p><div class="actions"><a class="btn" href="./#cotizar">Conversemos</a><a class="btn secondary" href="https://github.com/Malfaroarevalo">Ver GitHub</a></div></div>
+      <figure class="hero-image"><img src="img/profile.jpg" alt="Manuel Alfaro" width="306" height="430"></figure>
+    </section>
+    <section class="band" id="proyectos">
+      <div class="wrap pad"><p class="eyebrow">Proyectos propios</p><h2>Lo que estoy construyendo</h2><div class="grid">
+        <article class="card"><p class="tag">Android · En desarrollo</p><h3>VenceYa!</h3><p>App de inventario básico con fechas de vencimiento, lectura de códigos de barras y alertas configurables. Pensada para revisar a tiempo qué productos requieren atención.</p></article>
+        <article class="card"><p class="tag">Web · Código disponible</p><h3>Malfaland</h3><p>Este sitio reúne mis servicios y proyectos. Está hecho con HTML, CSS y JavaScript y se aloja en GitHub Pages.</p><a href="https://github.com/Malfaroarevalo/Malfaland">Ver el repositorio</a></article>
+      </div></div>
+    </section>
+</Layout>
