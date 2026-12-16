@@ -5,7 +5,7 @@ import { copyFileSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 // Reutilizamos los recursos del sitio existente sin exponer el repositorio completo.
 const files = [
   'malfaland.svg',
-  'manrope.woff2', 'Manrope-LICENSE.txt', 'robots.txt', 'sitemap.xml',
+  'manrope.woff2', 'Manrope-LICENSE.txt', 'robots.txt',
   'googlec4f77e0a55f6455a.html'
 ];
 mkdirSync('public/img', { recursive: true });
@@ -30,6 +30,7 @@ await sharp('../malfaland.png').resize(48).png().toFile('public/favicon.png');
 writeFileSync('public/malfaland.css', readFileSync('../malfaland.css', 'utf8') +
   readFileSync('src/accesibilidad.css', 'utf8'));
 copyFileSync('_headers', 'public/_headers');
+copyFileSync('sitemap.xml', 'public/sitemap.xml');
 
 export default defineConfig({
   site: 'https://malfaland.cl',
