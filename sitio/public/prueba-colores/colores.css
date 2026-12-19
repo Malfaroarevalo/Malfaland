@@ -1,0 +1,114 @@
+@font-face {
+  font-family: Manrope;
+  src: url("/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: #f1f3f6;
+  color: #0c151e;
+  font-family: Manrope, Arial, sans-serif;
+}
+
+body[data-fondo] { background: var(--tono); color: white; }
+[data-fondo="rojo"], [value="rojo"] { --tono: #dc1630; }
+[data-fondo="negro"], [value="negro"] { --tono: #000; }
+[data-fondo="azul"], [value="azul"] { --tono: #164fee; }
+
+main {
+  width: min(100%, 39rem);
+  text-align: center;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.marca img {
+  padding: 4px;
+  border-radius: 9px;
+  background: #0c151e;
+}
+
+h1 {
+  margin: 1rem 0 clamp(1.75rem, 6vw, 3rem);
+  font-size: clamp(2.25rem, 10vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.06em;
+}
+
+.colores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.5rem, 2.5vw, 1.25rem);
+}
+
+button {
+  position: relative;
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+  padding: clamp(.5rem, 1.8vw, .875rem);
+  background: white;
+  color: #0c151e;
+  border: 0;
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 3px #0c151e18, 0 10px 26px #0c151e12;
+  font: 800 clamp(1rem, 3vw, 1.25rem) Manrope, Arial, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button::before {
+  content: "";
+  width: 100%;
+  aspect-ratio: 1.35;
+  border-radius: .8rem;
+  background: var(--tono);
+}
+
+button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 1.25rem);
+  width: .55em;
+  height: 1.1em;
+  border: solid white;
+  border-width: 0 .2em .2em 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+button:focus-visible {
+  outline: 3px solid #0c151e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px white;
+}
+
+@media (hover: hover) {
+  button:hover { transform: translateY(-3px); }
+}
+
+button:active { transform: scale(.97); }
+
+@media (max-height: 28rem) {
+  body { padding-block: 1rem; }
+  h1 { margin: .5rem 0 1.25rem; font-size: 2.5rem; }
+  button::before { max-height: 25svh; }
+}
