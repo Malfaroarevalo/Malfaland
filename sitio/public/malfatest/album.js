@@ -161,8 +161,20 @@
     tarjetas.push({boton,cuadro:boton.querySelector("canvas"),titulo:boton.querySelector("strong"),numero:boton.querySelector("b")});
     boton.onclick=()=>ampliar(inicio+i);
   }
-  document.querySelectorAll(".prev").forEach(b=>b.onclick=()=>mover(-1));
-  document.querySelectorAll(".next").forEach(b=>b.onclick=()=>mover(1));
+  // Tras un deslizamiento rápido, algunos móviles omiten el clic del toque siguiente.
+  document.querySelectorAll(".navegacion button").forEach(b=>{
+    const paso=b.classList.contains("prev")?-1:1;
+    let origen;
+    b.addEventListener("touchstart",e=>{origen=e.touches.length===1?e.touches[0]:null;},{passive:true});
+    b.addEventListener("touchend",e=>{
+      const fin=e.changedTouches[0];
+      if(!origen || !e.cancelable || e.touches.length ||
+          Math.hypot(fin.clientX-origen.clientX,fin.clientY-origen.clientY)>12) return;
+      e.preventDefault();
+      mover(paso);
+    },{passive:false});
+    b.onclick=()=>mover(paso);
+  });
   document.querySelector(".cerrar").onclick=()=>visor.close();
   for(const zona of [lista,grande]) {
     let inicial;
