@@ -5,15 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>malfatest</title>
   <link rel="icon" href="./carpeta.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./malfatest.css">
+  <link rel="stylesheet" href="./malfatest.css?v=3">
   <link rel="preload" as="image" href="./Newen-fiel-spritesheet.png">
-  <script src="./newen.js" defer></script>
-  <script src="./album.js?v=2" defer></script>
+  <script src="./newen.js?v=3" defer></script>
+  <script src="./album.js?v=3" defer></script>
+  <script src="./paisajes.js" defer></script>
+  <script src="./fondos.js" defer></script>
 </head>
 <body>
+  <canvas id="paisaje" role="img" aria-label="Valparaíso"></canvas>
+  <button id="volver" type="button" hidden>Mostrar controles</button>
   <div class="pagina">
     <header>
-      <div class="marca"><img src="/malfaland.svg" width="34" height="34" alt="">Malfaland</div>
+      <div class="marca"><img src="/malfaland.svg" width="34" height="34" alt="Malfaland"><h1>malfatest</h1></div>
       <nav aria-label="Redes sociales de Malfaland">
         <a href="https://www.instagram.com/malfaland.cl/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Malfaland">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" stroke="none" fill="currentColor"/></svg>Instagram
@@ -24,11 +28,31 @@
       </nav>
     </header>
     <main>
+      <div id="espacio" aria-hidden="true"></div>
       <div class="carpeta">
-        <h1><img src="./carpeta.svg" width="38" height="32" alt="">malfatest</h1>
+        <div id="ayuda">Arrastra para cambiar de fondo</div>
+        <div class="pestanas" role="tablist" aria-label="Carpetas de malfatest">
+          <button type="button" role="tab" aria-selected="true" id="tab-botones" aria-controls="botones"><img src="./carpeta.svg" width="36" height="30" alt="">Botones</button>
+          <button type="button" role="tab" aria-selected="false" id="tab-newito" aria-controls="newito" tabindex="-1"><img src="./carpeta.svg" width="36" height="30" alt="">Newito</button>
+        </div>
         <div class="solapa"></div>
         <div class="contenido">
-          <button class="ficha" id="abrir" aria-controls="juego" aria-expanded="false" type="button">
+          <section id="botones" role="tabpanel" aria-labelledby="tab-botones">
+            <div class="fila">
+              <div class="titulo-fondo" aria-live="polite"><small id="numero">01 / 06</small><h2 id="nombre">Año Nuevo en Valparaíso</h2></div>
+              <div class="opciones">
+                <button type="button" id="animar" aria-label="Pausar animación" title="Pausar animación"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h4v14H4zm8 0h4v14h-4Z"/></svg></button>
+                <button type="button" id="ver" aria-label="Ver solo el fondo" title="Ver solo el fondo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+              </div>
+            </div>
+            <div class="selector" role="group" aria-label="Fondos animados" aria-roledescription="carrusel">
+              <button type="button" id="anterior" aria-label="Fondo anterior"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2H7v3H4v3H1v4h3v3h3v3h3v-4H8v-2h11V8H8V6h2z"/></svg></button>
+              <div class="miniaturas"></div>
+              <button type="button" id="siguiente" aria-label="Fondo siguiente"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2H7v3H4v3H1v4h3v3h3v3h3v-4H8v-2h11V8H8V6h2z"/></svg></button>
+            </div>
+          </section>
+          <section id="newito" role="tabpanel" aria-labelledby="tab-newito" hidden>
+            <button class="ficha" id="abrir" aria-controls="juego" aria-expanded="false" type="button">
             <canvas width="160" height="112" id="mini" aria-hidden="true"></canvas>
             <span class="descripcion">
               <span class="etiqueta"><svg viewBox="0 0 20 14" fill="currentColor" aria-hidden="true"><path d="M2 1h16v2h2v10h-5v-2H5v2H0V3h2zm3 3v2H3v2h2v2h2V8h2V6H7V4zm8 3v2h2V7zm2-3v2h2V4z" fill-rule="evenodd"/></svg>Minijuego</span>
@@ -54,15 +78,8 @@
           </div>
         </div>
           </section>
-          <div class="colores" role="group" aria-label="Color de fondo">
-            <span>Color de fondo</span>
-            <button type="button" value="rojo" aria-pressed="false">Rojo</button>
-            <button type="button" value="negro" aria-pressed="false">Negro</button>
-            <button type="button" value="azul" aria-pressed="false">Azul</button>
-          </div>
-        </div>
-      </div>
-      <section class="album" aria-label="Newen en píxeles" aria-roledescription="carrusel">
+
+            <section class="album" aria-label="Newen en píxeles" aria-roledescription="carrusel">
         <div class="fila">
           <h2><svg viewBox="0 0 24 20" aria-hidden="true" fill="currentColor"><path d="M2 0h20v2h2v16h-2v2H2v-2H0V2h2zm1 3v12l6-6 5 5 3-3 4 4V3zm12 2h3v3h-3z" fill-rule="evenodd"/></svg>Newen en píxeles</h2>
           <div class="navegacion"><button class="prev" aria-label="Foto anterior" type="button"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2H7v3H4v3H1v4h3v3h3v3h3v-4H8v-2h11V8H8V6h2z"/></svg></button>
@@ -71,6 +88,10 @@
         <div class="fotos"></div>
         <div class="indice" aria-live="polite"></div>
       </section>
+
+          </section>
+        </div>
+      </div>
     </main>
   </div>
   <dialog aria-labelledby="titulo-foto">

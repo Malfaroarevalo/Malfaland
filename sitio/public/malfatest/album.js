@@ -191,6 +191,7 @@
     },{passive:false});
   }
   document.addEventListener("keydown",e=>{
+    if(document.querySelector("#newito").hidden || e.target.closest(".pestanas")) return;
     if(e.key==="ArrowLeft" || e.key==="ArrowRight") {
       e.preventDefault();
       mover(e.key==="ArrowRight"?1:-1);
