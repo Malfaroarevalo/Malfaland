@@ -1,0 +1,27 @@
+<button type="button" id="newito" aria-haspopup="dialog" aria-controls="ayudante" hidden>
+  <span class="gato" aria-hidden="true"></span>
+  <span>Newito<small>¿Te ayudo?</small></span>
+</button>
+<button id="ayuda-contacto" type="button" class="btn dark" aria-haspopup="dialog" aria-controls="ayudante" hidden>
+  <span class="gato" aria-hidden="true"></span>Consultar con Newito
+</button>
+<dialog id="ayudante" aria-labelledby="saludo" aria-describedby="guia">
+  <div class="saludo"><span class="gato" aria-hidden="true"></span>
+    <h2 id="saludo">¡Hola! Soy Newito</h2>
+    <button type="button" id="cerrar-ayuda" aria-label="Cerrar ayuda">×</button>
+  </div>
+  <p id="guia">Te ayudo a preparar tu consulta para Manuel. Podrás revisarla antes de enviarla.</p>
+  <form id="borrador" method="dialog">
+    <label>¿En qué te ayudo?
+      <select id="motivo" required></select>
+    </label>
+    <label id="equipo">Marca y modelo (opcional)
+      <input id="modelo-ayuda" maxlength="120" placeholder="Ej. Lenovo Legion 5">
+    </label>
+    <label>Cuéntame qué necesitas
+      <textarea id="detalle" rows="3" required maxlength="2000" aria-describedby="consejo"></textarea>
+    </label>
+    <p id="consejo" aria-live="polite"></p>
+    <button type="submit" class="btn">Revisar en el formulario →</button>
+  </form>
+</dialog>

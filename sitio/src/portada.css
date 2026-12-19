@@ -1,0 +1,96 @@
+/* Cabecera y botones con el relieve de malfatest. */
+.portada header { background:#071023 }
+.portada header .bar { width:min(94%,1320px); gap:16px; padding-block:17px 21px }
+.portada header nav { gap:clamp(.9rem,2.1vw,2.2rem) }
+.portada header .brand { font-size:23px; gap:7px; padding:4px 12px 4px 7px; background:#11132a; border:2px solid #292b47; border-radius:13px; box-shadow:0 4px #010614 }
+.portada header .brand img { width:32px; height:32px }
+.redes { display:flex; gap:10px }
+.portada :is(.btn,.redes a,[id="newito"]) {
+  background:#bbfb55; color:#100e21; --base:#79b435;
+  border:2px solid #120f25; border-radius:13px;
+  box-shadow:inset 0 3px #ffffff80,inset -2px -3px #2215301c,0 5px var(--base),0 7px #120f25,0 9px #10092227;
+  transition:transform .12s,filter .12s,box-shadow .12s;
+}
+.portada :is(.redes a,.btn.dark) { background:#454267; --base:#282644; color:white }
+.redes a { font-size:15px; font-weight:800; padding:8px 15px; min-height:44px; justify-content:center }
+.redes a:first-child svg { color:#ffabc8 }
+.redes a:last-child svg { color:#9bcaff; fill:currentColor; stroke:none }
+.portada :is(header .brand,.btn,.redes a,#newito):hover { transform:translateY(-2px); filter:brightness(1.08) }
+.portada :is(header .brand,.btn,.redes a,#newito):active { transform:translateY(4px); box-shadow:0 2px #120f25 }
+.portada .hero { overflow:hidden; background:#050e20 }
+.portada .hero::before { inset:0; width:100%; height:100%; background:linear-gradient(90deg,#050e20fc 5%,#050e20ef 29%,#050e20a6 45%,transparent 65%) }
+#circuitos { position:absolute; z-index:-2; left:0; top:0; width:151%; height:142%; image-rendering:pixelated; pointer-events:none }
+#movimiento { position:absolute; bottom:18px; right:4%; z-index:1; background:#081325eb; border:1px solid #5994a4; border-radius:12px; color:white; min-height:44px; padding:8px 14px; font:750 13px Manrope,Arial,sans-serif }
+#movimiento:hover { background:#253350 }
+.portada .intro p { color:#ebf2ff }
+.portada .actions { gap:18px }
+.pasos { display:grid; grid-template-columns:1fr 1.1fr; gap:5%; align-items:center }
+.pasos .grid { grid-template-columns:1fr }
+.pasos h3 { margin-bottom:7px }
+.taller { position:relative; isolation:isolate; overflow:hidden; border-radius:18px; aspect-ratio:1.45; background:#0c151e }
+.taller #photo { inset:0; width:100%; height:100% }
+.taller .slider { right:18px; bottom:18px; color:white }
+.taller .slider button { background:#111d27e8 }
+.portada #proceso { background:#eff6f7 }
+/* Dos entradas para el mismo asistente, sin superponerlo al contenido. */
+#newito { position:absolute; right:4%; bottom:20px; z-index:3; padding:4px 14px 5px 4px; text-align:left; background:#fff9eb; --base:#c7bda8; font:800 16px/1.3 Manrope,Arial,sans-serif; gap:3px }
+#ayuda-contacto { margin-top:16px; padding:5px 14px 5px 4px; font-size:15px; gap:6px }
+#ayuda-contacto .gato { width:48px }
+@media(min-width:721px) { #movimiento { right:calc(4% + 154px); bottom:25px } }
+#newito small { display:block; text-transform:none; letter-spacing:0; font-size:12px; color:#454267 }
+#newito small:before { display:none }
+.gato { display:block; width:48px; height:52px; flex:none; background:url('./newito.webp') no-repeat 0 0 / 288px 52px; image-rendering:pixelated }
+@keyframes respirar { to { background-position:-288px 0 } }
+@media(prefers-reduced-motion:no-preference) {
+  .gato { animation:respirar 1.3s steps(6) 3 }
+  #newito:hover .gato, dialog[open] .gato { animation:respirar 1s steps(6) infinite }
+}
+#ayudante { width:min(94%,430px); max-height:90dvh; padding:20px; border:3px solid #120f25; border-radius:20px; background:#fff9eb; color:#17162e; box-shadow:0 7px #ffcf57,0 10px #120f25; overscroll-behavior:contain }
+#ayudante::backdrop { background:#050820ad }
+.saludo { display:flex; gap:10px; align-items:center }
+#saludo { font-size:clamp(20px,5vw,26px); margin:0 }
+#cerrar-ayuda { background:white; border:2px solid #17162e; border-radius:12px; width:44px; height:44px; margin-left:auto; font-size:24px; justify-content:center }
+#ayudante p { margin:10px 0 16px; line-height:1.5; font-size:15px; color:#3a3756 }
+#borrador { grid-template-columns:minmax(0,1fr); background:none; padding:0 2px 10px; box-shadow:none; border:none; border-radius:0; gap:12px; overflow:visible }
+#borrador label { min-width:0 }
+#borrador textarea { resize:vertical; min-height:80px }
+#borrador #consejo { margin:0; font-size:13px }
+#borrador .btn { padding:12px 6px; font-size:15px }
+@media(max-width:1150px) {
+  .portada header .bar { flex-wrap:wrap; gap:9px; padding-block:12px }
+  .portada header nav { order:3; width:100%; justify-content:center; gap:5vw }
+  .portada header .small { margin-left:auto }
+}
+@media(min-width:721px) and (max-width:890px) {
+  .portada .intro { padding:52px 0 113px }
+  .portada .intro p { max-width:52% }
+  #circuitos { width:156%; height:125% }
+}
+@media(max-width:850px) {
+  .pasos { grid-template-columns:1fr; gap:28px }
+  .taller { max-width:640px }
+  .portada .actions { gap:12px }
+}
+@media(max-width:720px) {
+  .portada header .bar { gap:8px; padding-bottom:4px }
+  .portada header .small { display:none }
+  .portada header nav { display:flex; gap:4px; justify-content:space-between; font-size:clamp(11px,3.35vw,15px) }
+  .portada header .brand { font-size:clamp(15px,4vw,20px); padding:3px 7px; min-height:44px; gap:4px }
+  .portada header .brand img { width:25px; height:25px }
+  .redes { gap:6px }
+  .redes a { font-size:clamp(11px,3.1vw,15px); padding:5px 8px; gap:4px }
+  .redes svg { width:16px; height:16px }
+  .portada .intro { padding:30px 0 min(76vw,400px) }
+  .portada .hero::before { background:linear-gradient(to top,transparent 0,transparent min(56vw,285px),#050e20 min(95vw,490px)) }
+  #circuitos { width:100%; height:min(122vw,640px); top:auto; bottom:max(-43vw,-220px) }
+  #movimiento { left:5%; right:auto; bottom:14px; font-size:12px }
+  .portada .actions { gap:14px }
+  #newito { right:10px; bottom:15px; font-size:14px; padding:1px 9px 2px 1px }
+}
+@media(max-width:370px) {
+  .portada header .bar { gap:6px; width:96% }
+  .redes a { gap:3px; padding:5px 4px }
+  .portada header .brand { padding:2px 4px; gap:2px }
+  .portada header .brand img { width:22px }
+  #ayudante { padding:13px }
+}
