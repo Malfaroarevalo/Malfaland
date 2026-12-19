@@ -3,20 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prueba de colores · Malfaland</title>
+  <title>Newen en los tejados · Malfaland</title>
   <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="./colores.css">
   <script src="./colores.js" defer></script>
+  <script src="./newen.js" defer></script>
 </head>
 <body>
-  <main>
-    <div class="marca"><img src="/malfaland.svg" width="32" height="32" alt="">Malfaland</div>
-    <h1>Elige un color</h1>
-    <div class="colores" role="group" aria-label="Color de fondo">
-      <button type="button" value="rojo" aria-pressed="false">Rojo</button>
-      <button type="button" value="negro" aria-pressed="false">Negro</button>
-      <button type="button" value="azul" aria-pressed="false">Azul</button>
-    </div>
-  </main>
+  <div class="pagina">
+    <header>
+      <div class="marca"><img src="/malfaland.svg" width="34" height="34" alt="">Malfaland</div>
+      <nav aria-label="Redes sociales de Malfaland">
+        <a href="https://www.instagram.com/malfaland.cl/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Malfaland">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" stroke="none" fill="currentColor"/></svg>Instagram
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61597311612529" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Malfaland">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12A10 10 0 1 0 10.44 21.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.77-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>Facebook
+        </a>
+      </nav>
+    </header>
+    <main>
+      <h1>Newen en los tejados</h1>
+      <p id="meta">Salta las chimeneas y atrapa 12 cascabeles.</p>
+      <section aria-label="Juego de Newen">
+        <div class="escena">
+          <canvas width="900" height="340" aria-label="Newen corre por los techos al atardecer. Usa el botón Saltar o la barra espaciadora."></canvas>
+          <div class="marcador">
+            <span id="vidas" aria-label="3 vidas">♥ ♥ ♥</span>
+            <span><svg viewBox="0 0 24 24" fill="#ffd34b" aria-hidden="true"><path d="M10 3a2 2 0 0 1 4 0v1c6 2 4 8 7 12v2H3v-2c3-4 1-10 7-12zM9 19a3 3 0 0 0 6 0z"/></svg><b id="puntos">0 / 12</b></span>
+          </div>
+          <strong id="aviso" role="status">Cargando a Newen…</strong>
+        </div>
+        <div class="mandos">
+          <div class="ayuda"><span id="pista">Toca la escena o pulsa espacio para saltar.</span><small id="record">Récord · 0</small></div>
+          <div class="acciones">
+            <button id="pausa" type="button" hidden>Pausa</button>
+            <button id="jugar" type="button" disabled>Jugar</button>
+          </div>
+        </div>
+      </section>
+      <div class="colores" role="group" aria-label="Color de fondo">
+        <span>Elige un color</span>
+        <button type="button" value="rojo" aria-pressed="false">Rojo</button>
+        <button type="button" value="negro" aria-pressed="false">Negro</button>
+        <button type="button" value="azul" aria-pressed="false">Azul</button>
+      </div>
+    </main>
+  </div>
 </body>
 </html>
