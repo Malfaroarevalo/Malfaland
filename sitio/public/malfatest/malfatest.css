@@ -275,3 +275,5 @@ body.en-newito #ayuda { display:none; }
   .solapa { top:.8rem; }
   .pagina { padding-block:.55rem 1.3rem; }
 }
+
+@media(max-width:365px){header nav a{font-size:.69rem;padding-inline:.23rem;gap:.18rem}header .marca{padding-inline:.3rem;gap:.1rem}header .marca h1{font-size:.9rem}header nav{gap:.25rem}header{gap:.18rem}}
